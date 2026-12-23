@@ -1,0 +1,62 @@
+{
+  "type": "Categorization",
+  "options": { "variant": "stepper", "showNavButtons": true },
+  "elements": [
+    {
+      "type": "Category",
+      "label": "Kişisel Bilgiler",
+      "elements": [
+        {
+          "type": "HorizontalLayout",
+          "elements": [
+            { "type": "Control", "scope": "#/properties/adSoyad" },
+            { "type": "Control", "scope": "#/properties/email" }
+          ]
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/yasAraligi",
+          "options": { "format": "radio" }
+        }
+      ]
+    },
+    {
+      "type": "Category",
+      "label": "Deneyiminiz",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/memnuniyet",
+          "options": { "slider": true }
+        },
+        { "type": "Control", "scope": "#/properties/kullanimSikligi" },
+        { "type": "Control", "scope": "#/properties/begenilenOzellikler" }
+      ]
+    },
+    {
+      "type": "Category",
+      "label": "Görüşleriniz",
+      "elements": [
+        { "type": "Control", "scope": "#/properties/tavsiyeEder" },
+        {
+          "type": "Control",
+          "scope": "#/properties/tavsiyeEtmemeNedeni",
+          "options": { "multi": true },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/tavsiyeEder",
+              "schema": { "const": false },
+              "failWhenUndefined": true
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/yorum",
+          "options": { "multi": true }
+        }
+      ]
+    }
+  ]
+}

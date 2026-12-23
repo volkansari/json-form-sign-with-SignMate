@@ -1,0 +1,55 @@
+{
+  "type": "object",
+  "properties": {
+    "adSoyad": {
+      "type": "string",
+      "title": "Ad Soyad",
+      "minLength": 3
+    },
+    "email": {
+      "type": "string",
+      "title": "E-posta",
+      "format": "email"
+    },
+    "yasAraligi": {
+      "type": "string",
+      "title": "Yaş Aralığı",
+      "enum": ["18-24", "25-34", "35-44", "45-54", "55+"]
+    },
+    "memnuniyet": {
+      "type": "integer",
+      "title": "Genel memnuniyet (1-10)",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 7
+    },
+    "kullanimSikligi": {
+      "type": "string",
+      "title": "Hizmetimizi ne sıklıkla kullanıyorsunuz?",
+      "enum": ["Her gün", "Haftada birkaç kez", "Ayda birkaç kez", "Nadiren"]
+    },
+    "begenilenOzellikler": {
+      "type": "array",
+      "title": "En çok beğendiğiniz özellikler",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["Hız", "Tasarım", "Fiyat", "Müşteri Desteği", "Güvenilirlik"]
+      }
+    },
+    "tavsiyeEder": {
+      "type": "boolean",
+      "title": "Bizi arkadaşlarınıza tavsiye eder misiniz?"
+    },
+    "tavsiyeEtmemeNedeni": {
+      "type": "string",
+      "title": "Neden tavsiye etmezsiniz?"
+    },
+    "yorum": {
+      "type": "string",
+      "title": "Ek yorumlarınız",
+      "maxLength": 500
+    }
+  },
+  "required": ["adSoyad", "email", "yasAraligi", "kullanimSikligi"]
+}
